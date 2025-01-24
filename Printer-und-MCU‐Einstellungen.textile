@@ -1,0 +1,69 @@
+Die Konfigurationsdatei dient dazu, die grundlegenden Einstellungen des Druckers und seiner Elektronik (MCU) für die Steuerung durch Klipper festzulegen.
+
+# Printer / MCU Einstellungen
+
+<pre><code>[mcu]
+serial: /dev/ttyS0
+restart_method: command</code></pre>
+
+*[mcu]*
+* Dieser Abschnitt beschreibt die Haupt-Mikrocontroller-Einheit (MCU), die Klipper für die Steuerung des Druckers verwendet.
+
+*serial: /dev/ttyS0*
+* Gibt an, über welche serielle Schnittstelle Klipper mit der Haupt-MCU kommuniziert.
+
+*restart_method: command*
+* Bestimmt, wie die MCU neu gestartet werden soll.
+* Option "command": Die MCU wird per Softwarebefehl neu gestartet.
+
+***
+
+<pre><code>[mcu MKS_THR]
+serial:/dev/serial/by-id/usb-Klipper_rp2040_55DA4D9503AF5658-if00</code></pre>
+* Dieser Abschnitt definiert eine zusätzliche oder sekundäre MCU. In diesem Fall ist es der Druckkopf.
+
+*serial: /dev/serial/by-id/usb-Klipper_rp2040_55DA4D9503AF5658-if00*
+* Gibt die serielle Schnittstelle der zweiten MCU an.
+
+*/dev/serial/by-id/...:*
+* Dies ist ein eindeutiger Gerätepfad, der verwendet wird, um die MCU direkt anhand ihrer USB-Gerätekennung zu identifizieren. Dadurch wird sichergestellt, dass das richtige Gerät unabhängig von der Portreihenfolge angesprochen wird.
+
+***
+<pre><code>[printer]
+kinematics:corexy
+max_velocity: 600
+max_accel: 20000
+minimum_cruise_ratio: 0.5
+max_z_velocity: 8
+max_z_accel: 500
+square_corner_velocity: 8</code></pre>
+
+*[printer]*
+* Dieser Abschnitt enthält grundlegende Einstellungen für die Kinematik, Geschwindigkeiten und Beschleunigungen des Druckers.
+
+*kinematics: corexy*
+* Gibt an, welche Druckerkinematik verwendet wird.
+* corexy: Die Achsenbewegung erfolgt durch eine CoreXY-Kinematik, bei der die X- und Y-Achsenbewegungen durch ein System von Riemen und Motoren gekoppelt sind.
+
+*max_velocity: 600*
+* Legt die maximale Geschwindigkeit für die Achsen in mm/s fest.
+Der Drucker kann mit bis zu 600 mm/s arbeiten (abhängig von der Mechanik und Stabilität).
+*max_accel: 20000*
+* Funktion: Legt die maximale Beschleunigung in mm/s² für die Achsen fest.
+* Wert "20000": Sehr hohe Beschleunigung, was schnelle Bewegungen ermöglicht, jedoch die Mechanik stark beanspruchen kann.
+
+*minimum_cruise_ratio: 0.5*
+* Gibt das Verhältnis der Bewegungsgeschwindigkeit an, bei der die Beschleunigung abgeschlossen sein muss, bevor die Abbremsung beginnt.
+* Wert "0.5": Bedeutet, dass mindestens 50 % der maximalen Geschwindigkeit erreicht werden müssen, bevor der Drucker abbremst.
+
+*max_z_velocity: 8*
+* Legt die maximale Geschwindigkeit der Z-Achse in mm/s fest.
+* Wert "8": Die Z-Achse bewegt sich relativ langsam, da sie oft schwerer und präziser ist.
+
+*max_z_accel: 500*
+* Definiert die maximale Beschleunigung der Z-Achse in mm/s².
+* Wert "500": Eine moderate Beschleunigung, um sanfte Bewegungen der Z-Achse sicherzustellen.
+
+*square_corner_velocity: 8*
+* Bestimmt die Geschwindigkeit (in mm/s), bei der der Drucker bei Bewegungen durch Ecken keine Beschleunigung oder Verzögerung benötigt.
+* Wert "8": Geringe Eckenbeschleunigung, um hohe Präzision sicherzustellen.
